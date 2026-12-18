@@ -8,8 +8,22 @@ CloudOps provides a centralized interface for managing operational incidents. Us
 
 The application includes a React frontend, an Express REST API, and MongoDB for persistent data storage.
 ## Application Screenshot
+## Application Screenshots
 
-![CloudOps Incident Management Dashboard](screenshots/dashboard.png)
+### Dashboard
+![CloudOps Dashboard](screenshots/dashboard.png)
+
+### Create Incident
+![Create Incident](screenshots/create-incident.png)
+
+### Incident Created Successfully
+![Incident Created](screenshots/incident-created.png)
+
+### Incident Status Update
+![Status Update](screenshots/incident-status-update.png)
+
+### Incident Management
+![Incident Management](screenshots/incident-management.png)
 
 ## Features
 
