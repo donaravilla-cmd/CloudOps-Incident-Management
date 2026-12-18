@@ -1,124 +1,81 @@
-
 const Incident = require("../models/Incident");
 
-// CREATE INCIDENT
 const createIncident = async (req, res) => {
-    try {
-        const incident = await Incident.create(req.body);
+    const incident = await Incident.create(req.body);
 
-        res.status(201).json({
-            success: true,
-            message: "Incident created successfully",
-            data: incident
-        });
-    } catch (error) {
-        res.status(400).json({
-            success: false,
-            message: error.message
-        });
-    }
+    res.status(201).json({
+        success: true,
+        message: "Incident created successfully",
+        data: incident
+    });
 };
 
-// GET ALL INCIDENTS
 const getIncidents = async (req, res) => {
-    try {
-        const incidents = await Incident.find().sort({
-            createdAt: -1
-        });
+    const incidents = await Incident.find().sort({
+        createdAt: -1
+    });
 
-        res.status(200).json({
-            success: true,
-            count: incidents.length,
-            data: incidents
-        });
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
+    res.status(200).json({
+        success: true,
+        count: incidents.length,
+        data: incidents
+    });
 };
 
-// GET SINGLE INCIDENT
 const getIncidentById = async (req, res) => {
-    try {
-        const incident = await Incident.findById(req.params.id);
+    const incident = await Incident.findById(req.params.id);
 
-        if (!incident) {
-            return res.status(404).json({
-                success: false,
-                message: "Incident not found"
-            });
-        }
-
-        res.status(200).json({
-            success: true,
-            data: incident
-        });
-    } catch (error) {
-        res.status(400).json({
+    if (!incident) {
+        return res.status(404).json({
             success: false,
-            message: "Invalid incident ID"
+            message: "Incident not found"
         });
     }
+
+    res.status(200).json({
+        success: true,
+        data: incident
+    });
 };
 
-// UPDATE INCIDENT
 const updateIncident = async (req, res) => {
-    try {
-        const incident = await Incident.findByIdAndUpdate(
-            req.params.id,
-            req.body,
-            {
-                new: true,
-                runValidators: true
-            }
-        );
-
-        if (!incident) {
-            return res.status(404).json({
-                success: false,
-                message: "Incident not found"
-            });
+    const incident = await Incident.findByIdAndUpdate(
+        req.params.id,
+        req.body,
+        {
+            new: true,
+            runValidators: true
         }
+    );
 
-        res.status(200).json({
-            success: true,
-            message: "Incident updated successfully",
-            data: incident
-        });
-    } catch (error) {
-        res.status(400).json({
+    if (!incident) {
+        return res.status(404).json({
             success: false,
-            message: error.message
+            message: "Incident not found"
         });
     }
+
+    res.status(200).json({
+        success: true,
+        message: "Incident updated successfully",
+        data: incident
+    });
 };
 
-// DELETE INCIDENT
 const deleteIncident = async (req, res) => {
-    try {
-        const incident = await Incident.findByIdAndDelete(
-            req.params.id
-        );
+    const incident = await Incident.findByIdAndDelete(req.params.id);
 
-        if (!incident) {
-            return res.status(404).json({
-                success: false,
-                message: "Incident not found"
-            });
-        }
-
-        res.status(200).json({
-            success: true,
-            message: "Incident deleted successfully"
-        });
-    } catch (error) {
-        res.status(400).json({
+    if (!incident) {
+        return res.status(404).json({
             success: false,
-            message: "Invalid incident ID"
+            message: "Incident not found"
         });
     }
+
+    res.status(200).json({
+        success: true,
+        message: "Incident deleted successfully"
+    });
 };
 
 module.exports = {

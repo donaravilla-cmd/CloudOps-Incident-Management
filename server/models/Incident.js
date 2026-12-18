@@ -15,17 +15,20 @@ const incidentSchema = new mongoose.Schema(
             type: String,
             required: [true, "Description is required"],
             trim: true,
+            minlength: 1,
             maxlength: 1000
         },
 
         priority: {
             type: String,
+            required: true,
             enum: ["Low", "Medium", "High", "Critical"],
             default: "Medium"
         },
 
         status: {
             type: String,
+            required: true,
             enum: ["Open", "In Progress", "Resolved"],
             default: "Open"
         },
@@ -33,6 +36,7 @@ const incidentSchema = new mongoose.Schema(
         assignedTo: {
             type: String,
             trim: true,
+            maxlength: 100,
             default: "Unassigned"
         }
     },

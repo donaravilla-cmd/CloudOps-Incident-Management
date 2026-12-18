@@ -9,11 +9,15 @@ const {
     updateIncident,
     deleteIncident
 } = require("../controllers/incidentController");
+const {
+    validateIncidentId,
+    validateIncidentPayload
+} = require("../middleware/incidentValidation");
 
-router.post("/", createIncident);
+router.post("/", validateIncidentPayload(), createIncident);
 router.get("/", getIncidents);
-router.get("/:id", getIncidentById);
-router.put("/:id", updateIncident);
-router.delete("/:id", deleteIncident);
+router.get("/:id", validateIncidentId, getIncidentById);
+router.put("/:id", validateIncidentId, validateIncidentPayload({ partial: true }), updateIncident);
+router.delete("/:id", validateIncidentId, deleteIncident);
 
 module.exports = router;
