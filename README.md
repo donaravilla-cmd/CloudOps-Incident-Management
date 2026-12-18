@@ -7,6 +7,9 @@ CloudOps is a full-stack MERN application designed to help DevOps teams create, 
 CloudOps provides a centralized interface for managing operational incidents. Users can report incidents, assign them, track their priorities, update their status, search records, and delete incidents.
 
 The application includes a React frontend, an Express REST API, and MongoDB for persistent data storage.
+## Application Screenshot
+
+![CloudOps Incident Management Dashboard](screenshots/dashboard.png)
 
 ## Features
 
